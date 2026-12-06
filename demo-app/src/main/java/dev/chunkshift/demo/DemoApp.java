@@ -911,14 +911,8 @@ public final class DemoApp extends Application {
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
 
         VBox rows = new VBox(6);
-        java.util.List<String> addresses = SessionServer.localAddresses();
-        if (addresses.isEmpty()) {
-            addresses = java.util.List.of(primaryAddress.substring(0, primaryAddress.lastIndexOf(':')));
-        }
-        for (String ip : addresses) {
-            rows.getChildren().add(addressRow(ip + ":" + port));
-        }
-        rows.getChildren().add(addressRow("127.0.0.1:" + port));
+        // Show exactly one host address so there is nothing to guess.
+        rows.getChildren().add(addressRow(primaryAddress));
 
         Label hint = new Label("Your friend must be on the same Wi-Fi (or both on Tailscale). If it still says "
                 + "“can't be reached”, the network is likely blocking device-to-device traffic (common on school/guest "
